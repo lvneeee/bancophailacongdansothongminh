@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bạn có phải là công dân số thông minh?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf0f6;--card:#fff;--ink:#14233b;--mute:#5b6b82;--line:#d3dce8;--accent:#2f6bff;--accent-ink:#fff;--good:#1b8a5f;--good-bg:#dcf3e8;--mid:#a86f00;--mid-bg:#fff0cc;--bad:#c23a3a;--bad-bg:#fbe0e0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1727;--card:#162238;--ink:#e8eefb;--mute:#9db0cc;--line:#2a3a57;--accent:#6c97ff;--accent-ink:#0e1727;--good:#5fd6a0;--good-bg:#12382b;--mid:#f2c14e;--mid-bg:#3b3010;--bad:#ff8a8a;--bad-bg:#401b1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1727;--card:#162238;--ink:#e8eefb;--mute:#9db0cc;--line:#2a3a57;--accent:#6c97ff;--accent-ink:#0e1727;--good:#5fd6a0;--good-bg:#12382b;--mid:#f2c14e;--mid-bg:#3b3010;--bad:#ff8a8a;--bad-bg:#401b1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.15;font-weight:800;margin:0 0 12px;letter-spacing:-.02em}
+p{margin:0 0 16px}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:13px 22px;font-weight:700;font-size:1rem}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.shield{width:76px;height:76px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--mute);margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.q{font-size:1.2rem;font-weight:700;line-height:1.45;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.s3{background:var(--good-bg);border-color:var(--good)}
+.opt.s2,.opt.s1{background:var(--mid-bg);border-color:var(--mid)}
+.opt.s0{background:var(--bad-bg);border-color:var(--bad)}
+.opt.picked{box-shadow:0 0 0 3px var(--accent)}
+.opt .pt{float:right;margin-left:12px;font-weight:700;font-size:.9rem}
+.opt .me{display:block;margin-top:6px;font-size:.78rem;font-weight:700}
+.opt .ex{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(128,128,128,.4);font-size:.84rem;line-height:1.5;opacity:.85}
+.opt:disabled{color:var(--ink)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:5px solid var(--line)}
+.fb.s3{border-color:var(--good)}.fb.s2,.fb.s1{border-color:var(--mid)}.fb.s0{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.next{margin-top:16px;text-align:right}
+.score{font-size:3.6rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.score small{font-size:1.2rem;font-weight:500;color:var(--mute)}
+.lvl{font-size:1.5rem;font-weight:800;margin:10px 0 6px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 6px}
+.meter span{height:12px;border-radius:6px;background:var(--line)}
+.meter span.on{background:var(--accent)}
+.meter-l{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:.72rem;color:var(--mute);text-align:center}
+.meter-l .cur{color:var(--ink);font-weight:700}
+ul.tips{padding-left:20px;margin:8px 0 20px}
+ul.tips li{margin-bottom:8px}
+h2{font-size:1.05rem;margin:22px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.facts div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;font-size:.85rem;color:var(--mute);line-height:1.3}
+.facts b{display:block;font-size:1.35rem;color:var(--ink)}
+.note{font-size:.88rem;color:var(--mute);border-left:4px solid var(--accent);padding-left:12px;margin:18px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="intro" class="card">
+<svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z" fill="var(--accent)"/><path d="m21 32 8 8 15-17" fill="none" stroke="var(--accent-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>Bạn có phải là công dân số thông minh?</h1>
+<p>Hãy xem bạn đang đứng ở đâu trên hành trình sống an toàn, tự tin và có trách nhiệm trong không gian mạng.</p>
+<div class="facts"><div><b>30</b>tình huống</div><div><b>90</b>điểm tối đa</div><div><b>8–10</b>phút</div></div>
+<h2>Công dân số là gì?</h2>
+<p class="mute">Công dân số là người dùng internet và công nghệ một cách an toàn, hiệu quả, có trách nhiệm và đạo đức. Không chỉ biết dùng điện thoại hay mạng xã hội, mà còn biết:</p>
+<ul class="tips">
+<li><b>Bảo vệ bản thân:</b> giữ an toàn mật khẩu, tài khoản, dữ liệu cá nhân và tiền bạc.</li>
+<li><b>Tỉnh táo với thông tin:</b> phân biệt tin thật, tin giả và chiêu lừa đảo.</li>
+<li><b>Ứng xử văn minh:</b> tôn trọng người khác, không tiếp tay cho bắt nạt hay lan truyền độc hại.</li>
+<li><b>Dùng công nghệ hiệu quả:</b> tận dụng mạng, ứng dụng và cả AI để học tập, làm việc và tham gia đời sống xã hội.</li>
+</ul>
+<h2>Vì sao cần trong thời đại mới?</h2>
+<p class="mute">Học tập, làm việc, mua sắm, ngân hàng, dịch vụ công đều đang chuyển lên mạng. Đi kèm là những rủi ro mới: lừa đảo ngày càng tinh vi (kể cả giả giọng nói, khuôn mặt bằng AI), tin giả lan rất nhanh, và những gì bạn đăng lên mạng có thể tồn tại rất lâu. Kỹ năng số giống như kỹ năng tham gia giao thông: không biết luật và phản xạ an toàn thì rất dễ gặp tai nạn, dù bạn không cố ý.</p>
+<h2>Bài test này giúp bạn điều gì?</h2>
+<ul class="tips">
+<li><b>Nhận ra mình đang ở mức nào</b> trong 4 cấp độ, từ người mới lên mạng đến công dân số thông minh.</li>
+<li><b>Thấy rõ điểm yếu cụ thể</b> của mình và nhận gợi ý cải thiện ngay ở màn hình kết quả.</li>
+<li><b>Học ngay khi làm bài:</b> mỗi đáp án đều có giải thích vì sao nên hay không nên làm.</li>
+<li><b>Thay đổi để bắt kịp thời đại:</b> sau bài test, hãy sửa vài thói quen nhỏ rồi làm lại để xem mình tiến bộ thế nào.</li>
+</ul>
+<h2>Cách chơi</h2>
+<p class="mute">30 tình huống thường gặp trên mạng: tin nhắn lạ, mật khẩu, tin giả, lừa đảo qua điện thoại… Chọn cách bạn sẽ làm thật sự. Mỗi câu có đáp án tốt nhất, đáp án tạm được và đáp án rủi ro. Tối đa 90 điểm, mất khoảng 8–10 phút.</p>
+<p class="note">Đây là bài tự đánh giá để bạn học hỏi, không phải chứng chỉ hay kỳ thi. Bạn không cần đăng nhập và câu trả lời không được gửi đi đâu. Hãy chọn cách bạn thực sự sẽ làm, không phải cách bạn nghĩ là “đúng sách”.</p>
+<button class="btn" id="start">Bắt đầu</button>
+</section>
+
+<section id="quiz" class="card" hidden>
+<div class="top"><span id="count"></span><span id="pts"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<p class="q" id="qtext"></p>
+<div class="opts" id="opts"></div>
+<div id="fb" class="fb" hidden></div>
+<div class="next"><button class="btn" id="next" hidden>Câu tiếp theo</button></div>
+</section>
+
+<section id="result" class="card" hidden>
+<div class="score"><span id="rs"></span><small> / 90 điểm</small></div>
+<div class="lvl" id="rl"></div>
+<p id="rd"></p>
+<div class="meter" id="meter"></div>
+<div class="meter-l" id="meterl"></div>
+<h2 id="tiph">Cần luyện thêm</h2>
+<ul class="tips" id="tips"></ul>
+<div class="row"><button class="btn" id="again">Chơi lại</button><button class="btn ghost" id="share">Sao chép kết quả</button></div>
+<p class="mute" id="copied" style="margin:12px 0 0" hidden>Đã sao chép kết quả.</p>
+</section>
+</main>
+
+<script>
+const Q=[
+{q:"Bạn nhận tin nhắn từ số lạ: “Chúc mừng! Bạn trúng iPhone 16, bấm vào link để nhận quà.” Bạn làm gì?",
+ o:[["Không bấm, chặn số và báo cáo tin nhắn rác",3],["Hỏi bạn bè xem có ai nhận được không rồi mới quyết định",1],["Bấm vào xem thử nhưng không nhập gì",0],["Nhập thông tin cá nhân để nhận quà trước khi hết hạn",0]],
+ e:"Link lạ có thể dẫn tới trang giả mạo hoặc tải mã độc, chỉ bấm vào cũng đã rủi ro. Quà tặng đòi bạn nhập thông tin gần như chắc chắn là lừa đảo.",
+ t:"Không bấm link lạ, kể cả khi chỉ để “xem thử”."},
+{q:"Bạn đặt mật khẩu cho các tài khoản như thế nào?",
+ o:[["Mỗi tài khoản một mật khẩu dài, riêng biệt, lưu trong trình quản lý mật khẩu",3],["Một mật khẩu thật dài và khó đoán, dùng chung cho mọi nơi",1],["Tên + ngày sinh cho dễ nhớ",0],["Ghi mật khẩu vào ghi chú điện thoại không khóa",0]],
+ e:"Dùng chung mật khẩu khiến một nơi bị lộ là mọi nơi đều nguy hiểm. Mật khẩu riêng, dài, kèm trình quản lý mật khẩu là cách an toàn và đỡ phải nhớ.",
+ t:"Dùng mật khẩu khác nhau cho mỗi tài khoản và tránh thông tin cá nhân dễ đoán."},
+{q:"Bạn thấy một bài viết gây sốc, kêu gọi “chia sẻ ngay để cảnh báo mọi người”. Bạn sẽ…",
+ o:[["Kiểm tra nguồn gốc, ngày đăng và đối chiếu với báo chính thống trước khi chia sẻ",3],["Chia sẻ kèm dòng “chưa kiểm chứng”",1],["Đọc tiêu đề rồi chia sẻ cho nhanh",0],["Chia sẻ vì thà tin nhầm còn hơn bỏ sót",0]],
+ e:"Tin giả thường đánh vào cảm xúc và sự khẩn cấp. Chia sẻ tin chưa kiểm chứng, dù có ghi chú, vẫn giúp nó lan rộng.",
+ t:"Dừng lại kiểm chứng nguồn trước khi chia sẻ tin gây sốc."},
+{q:"Bạn đang ở quán cà phê và cần chuyển khoản gấp. Bạn làm gì?",
+ o:[["Dùng dữ liệu di động (4G/5G) của mình",3],["Dùng VPN uy tín qua Wi-Fi quán",2],["Chỉ vào các trang có ổ khóa https trên Wi-Fi quán",1],["Cứ dùng Wi-Fi quán, ngân hàng đã bảo mật rồi",0]],
+ e:"Wi-Fi công cộng có thể bị kẻ xấu giả mạo hoặc nghe lén. Dữ liệu di động của bạn an toàn hơn nhiều cho giao dịch tài chính.",
+ t:"Tránh giao dịch ngân hàng qua Wi-Fi công cộng."},
+{q:"Về xác thực hai lớp (2FA), bạn đang…",
+ o:[["Bật cho email, ngân hàng, mạng xã hội, ưu tiên ứng dụng xác thực",3],["Bật bằng mã SMS cho các tài khoản quan trọng",2],["Chỉ bật cho một vài tài khoản",1],["Thấy phiền nên không bật",0]],
+ e:"2FA giúp tài khoản vẫn an toàn dù mật khẩu bị lộ. Ứng dụng xác thực an toàn hơn SMS vì khó bị chiếm số hoặc chặn tin nhắn.",
+ t:"Bật xác thực hai lớp cho email và tài khoản tài chính."},
+{q:"Có người gọi tự xưng là công an hoặc nhân viên ngân hàng, nói tài khoản bạn liên quan vụ án và yêu cầu chuyển tiền vào “tài khoản an toàn”. Bạn làm gì?",
+ o:[["Cúp máy, tự gọi hotline chính thức của ngân hàng hoặc cơ quan để xác minh",3],["Hỏi họ tên, số hiệu rồi mới làm theo",1],["Làm theo vì sợ bị điều tra",0],["Cung cấp mã OTP để họ “kiểm tra giúp”",0]],
+ e:"Cơ quan chức năng và ngân hàng không yêu cầu chuyển tiền hay đọc OTP qua điện thoại. Kẻ lừa đảo luôn tạo áp lực và sự gấp gáp.",
+ t:"Không bao giờ chuyển tiền hay đọc OTP theo yêu cầu qua điện thoại."},
+{q:"Bạn muốn đăng ảnh gia đình, con cái lên mạng xã hội. Bạn chọn cách nào?",
+ o:[["Giới hạn người xem, tắt định vị, không lộ trường học, địa chỉ",3],["Để công khai nhưng không gắn tên",1],["Công khai, check-in luôn tại nhà cho vui",0],["Đăng cả ảnh giấy tờ, vé máy bay để khoe",0]],
+ e:"Thông tin vị trí và chi tiết cá nhân có thể bị lợi dụng để theo dõi, mạo danh hoặc lừa đảo.",
+ t:"Kiểm soát ai được xem và tránh lộ vị trí, giấy tờ, thông tin của trẻ nhỏ."},
+{q:"Bạn cần cài một ứng dụng mới lên điện thoại. Bạn sẽ…",
+ o:[["Cài từ kho ứng dụng chính thức, kiểm tra nhà phát triển và quyền truy cập",3],["Chọn ứng dụng có nhiều đánh giá 5 sao là yên tâm",1],["Cài file APK từ link ai đó gửi trong nhóm chat",0],["Bấm “Cho phép tất cả” để dùng được ngay",0]],
+ e:"File cài đặt ngoài kho chính thức thường chứa mã độc. Hãy cấp quyền vừa đủ, ví dụ ứng dụng đèn pin không cần danh bạ.",
+ t:"Chỉ cài từ nguồn chính thức và cấp quyền vừa đủ."},
+{q:"Bạn bị một người lạ chửi bới, công kích dưới bài đăng của mình. Bạn làm gì?",
+ o:[["Không đáp trả, chặn và báo cáo nếu vi phạm, lưu bằng chứng khi cần",3],["Tắt thông báo và cứ để đó",1],["Đáp trả lại cho họ biết tay",0],["Đăng bài bóc phốt kèm thông tin cá nhân của họ",0]],
+ e:"Đáp trả thường làm xung đột leo thang. Công khai thông tin cá nhân người khác còn có thể khiến bạn vi phạm pháp luật.",
+ t:"Giữ bình tĩnh, chặn, báo cáo và không tiết lộ thông tin cá nhân của người khác."},
+{q:"Bạn dùng chatbot AI để hỗ trợ công việc, học tập. Bạn thường…",
+ o:[["Kiểm chứng thông tin quan trọng và không đưa dữ liệu nhạy cảm vào",3],["Dùng, thỉnh thoảng mới kiểm tra lại",2],["Tin hoàn toàn vì AI thông minh",0],["Dán cả hợp đồng, căn cước công dân vào để xử lý nhanh",0]],
+ e:"AI có thể trả lời sai một cách rất tự tin, và dữ liệu nhạy cảm bạn nhập có thể bị lưu giữ. Hãy xem AI là trợ lý, không phải nguồn chân lý.",
+ t:"Kiểm chứng câu trả lời của AI và không nhập dữ liệu nhạy cảm."},
+{q:"Bạn nhận email “ngân hàng” báo tài khoản bị khóa, yêu cầu đăng nhập qua link để mở lại. Bạn làm gì?",
+ o:[["Không bấm link, tự mở app hoặc web chính thức của ngân hàng để kiểm tra",3],["Xem kỹ địa chỉ người gửi rồi bấm nếu thấy giống thật",1],["Đăng nhập nhanh kẻo bị khóa thật",0],["Trả lời email hỏi lại thông tin",0]],
+ e:"Email lừa đảo (phishing) bắt chước rất giống thật và tạo cảm giác gấp gáp. Luôn tự truy cập trang chính thức thay vì bấm link trong thư.",
+ t:"Không đăng nhập qua link trong email, hãy tự mở trang hoặc app chính thức."},
+{q:"Điện thoại hoặc máy tính báo có bản cập nhật hệ điều hành. Bạn…",
+ o:[["Cập nhật sớm, hoặc bật tự động cập nhật",3],["Cập nhật khi nào rảnh, có thể vài tuần sau",1],["Bấm “nhắc tôi sau” mãi",0],["Tắt hẳn cập nhật vì sợ máy chậm",0]],
+ e:"Nhiều bản cập nhật vá lỗ hổng bảo mật đang bị kẻ xấu khai thác. Trì hoãn lâu là để cửa mở.",
+ t:"Bật tự động cập nhật cho hệ điều hành và ứng dụng."},
+{q:"Nếu điện thoại bị mất hoặc hỏng ngay hôm nay, dữ liệu quan trọng của bạn (ảnh, tài liệu) sẽ…",
+ o:[["Còn nguyên vì mình sao lưu định kỳ ở nhiều nơi",3],["Còn phần lớn nhờ đồng bộ đám mây",2],["Chỉ còn một phần, mình hay quên sao lưu",1],["Mất sạch",0]],
+ e:"Sao lưu là tấm lưới an toàn khi mất máy, hỏng ổ cứng hoặc bị mã độc tống tiền. Quy tắc dễ nhớ: ít nhất hai bản ở hai nơi khác nhau.",
+ t:"Sao lưu dữ liệu quan trọng định kỳ, ít nhất ở hai nơi."},
+{q:"Bạn thấy mã QR dán ở quán, nói “quét để nhận ưu đãi” hoặc “quét để thanh toán”. Bạn làm gì?",
+ o:[["Kiểm tra mã có bị dán đè lên mã khác không, xem kỹ đường dẫn hiện ra rồi mới tiếp tục",3],["Chỉ quét khi nhân viên xác nhận đó là mã của quán",2],["Quét ngay, hiện gì làm nấy",0],["Quét rồi nhập luôn thông tin thẻ để nhận ưu đãi",0]],
+ e:"Kẻ xấu hay dán mã QR giả đè lên mã thật để đưa bạn đến trang lừa đảo hoặc thanh toán sai tài khoản.",
+ t:"Kiểm tra kỹ mã QR và đường dẫn trước khi thanh toán hay nhập thông tin."},
+{q:"Cài đặt quyền riêng tư trên mạng xã hội của bạn hiện nay là…",
+ o:[["Mình đã chủ động rà soát: ai xem bài, ai nhắn tin, ai tìm thấy mình",3],["Có chỉnh một chút lúc mới đăng ký",1],["Để mặc định, chưa xem bao giờ",0],["Công khai tất cả cho nhiều người biết đến",0]],
+ e:"Cài đặt mặc định thường ưu tiên chia sẻ rộng. Rà soát vài phút mỗi vài tháng giúp bạn kiểm soát ai thấy gì về mình.",
+ t:"Rà soát cài đặt quyền riêng tư mạng xã hội định kỳ."},
+{q:"Người thân gọi video xin vay tiền gấp, hình và giọng giống hệt, nhưng hình hơi giật và họ không muốn nói nhiều. Bạn làm gì?",
+ o:[["Dừng lại, gọi lại số cũ của người thân hoặc hỏi người nhà để xác minh trước khi chuyển",3],["Hỏi một câu riêng tư chỉ hai người biết rồi quyết định",2],["Chuyển một ít trước, xác minh sau",0],["Chuyển ngay vì thấy rõ mặt người thân",0]],
+ e:"Công nghệ deepfake có thể làm giả cả khuôn mặt lẫn giọng nói. Thấy mặt, nghe giọng chưa đủ để tin, hãy xác minh qua kênh khác.",
+ t:"Xác minh qua kênh khác khi có yêu cầu chuyển tiền, dù thấy mặt hay nghe giọng quen."},
+{q:"Bạn mua hàng trên một website lạ giá rẻ bất ngờ, chỉ nhận chuyển khoản trước. Bạn…",
+ o:[["Tra thông tin shop, đọc đánh giá độc lập, ưu tiên sàn có bảo vệ người mua hoặc thanh toán khi nhận hàng",3],["Hỏi bạn bè rồi mới đặt",1],["Chuyển một phần cọc cho chắc ăn",0],["Chuyển khoản luôn kẻo hết hàng",0]],
+ e:"Giá quá rẻ cộng với yêu cầu chuyển khoản trước là dấu hiệu quen thuộc của shop ảo. Sàn uy tín có cơ chế giữ tiền và hoàn tiền.",
+ t:"Cảnh giác với giá quá rẻ và yêu cầu chuyển khoản trước từ shop lạ."},
+{q:"Đồng nghiệp hoặc người quen xin mượn điện thoại của bạn đang mở sẵn các ứng dụng. Bạn…",
+ o:[["Đặt khóa màn hình, và tự thao tác giúp hoặc theo dõi họ dùng",3],["Cho mượn nhưng nhắc đừng mở gì khác",1],["Đưa luôn, mình tin họ",0],["Đưa luôn kèm mật khẩu mở khóa",0]],
+ e:"Điện thoại chứa ngân hàng, mạng xã hội và tin nhắn OTP của bạn. Hãy thao tác giúp hoặc theo dõi thay vì giao nguyên máy.",
+ t:"Không giao điện thoại mở khóa hay mật khẩu cho người khác."},
+{q:"Bạn cần một phần mềm trả phí nhưng đang hết tiền. Bạn thấy bản “crack” miễn phí trên mạng. Bạn…",
+ o:[["Dùng bản miễn phí chính thức, phần mềm mã nguồn mở hoặc ưu đãi sinh viên",3],["Hỏi bạn bè xem bản crack này có ổn không",1],["Tải về và tắt diệt virus vì nó báo lỗi",0],["Tải từ bất kỳ nguồn nào có nhiều lượt tải",0]],
+ e:"Bản crack thường kèm mã độc đánh cắp mật khẩu hoặc đào tiền ảo, và vi phạm bản quyền. Luôn có lựa chọn hợp pháp.",
+ t:"Tránh phần mềm crack, hãy tìm lựa chọn miễn phí hợp pháp."},
+{q:"Một người lạ kết bạn, nhắn tin thân thiết vài tuần rồi rủ đầu tư “chắc lãi” qua một app nhờ họ hướng dẫn. Bạn làm gì?",
+ o:[["Dừng liên lạc, không chuyển tiền và báo cáo tài khoản đó",3],["Thử nạp số tiền nhỏ để kiểm tra",0],["Nhờ họ gửi thêm bằng chứng rồi cân nhắc",1],["Vay thêm tiền để đầu tư vì cơ hội hiếm",0]],
+ e:"Đây là kiểu lừa “đánh vào tình cảm rồi dụ đầu tư”. Họ cho bạn lãi nhỏ lúc đầu để bạn tin và rót thêm tiền.",
+ t:"Cảnh giác khi người mới quen mạng rủ đầu tư hoặc hứa lãi cao."},
+{q:"Bạn cần gửi ảnh căn cước công dân để đăng ký một dịch vụ. Bạn…",
+ o:[["Chỉ gửi khi dịch vụ uy tín và thật sự cần, ghi chú mục đích lên ảnh, không gửi qua chat thường",3],["Gửi ngay vì họ yêu cầu",0],["Lưu sẵn ảnh trong thư viện để tiện dùng",0],["Gửi cho bất kỳ ai tự xưng nhân viên hỗ trợ",0]],
+ e:"Ảnh giấy tờ tùy thân dùng để mở tài khoản, vay tiền giả mạo bạn. Hãy hạn chế gửi và đánh dấu mục đích sử dụng khi bắt buộc.",
+ t:"Hạn chế gửi ảnh giấy tờ tùy thân và ghi rõ mục đích sử dụng."},
+{q:"Bạn thấy một bạn học bị nhiều người bêu xấu, chế giễu trong nhóm chat. Bạn làm gì?",
+ o:[["Không tham gia, nhắn riêng hỗ trợ bạn ấy, báo cáo hoặc báo với người có trách nhiệm",3],["Không tham gia nhưng cũng không làm gì",1],["Thả cười cho vui",0],["Chia sẻ lại cho nhóm khác xem",0]],
+ e:"Im lặng đứng nhìn hay phát tán đều tiếp tay cho bắt nạt mạng. Một lời hỏi han và việc báo cáo có thể thay đổi nhiều thứ.",
+ t:"Không tiếp tay cho bắt nạt mạng, hãy hỗ trợ nạn nhân và báo cáo."},
+{q:"Con em trong nhà dùng điện thoại, mạng xã hội. Bạn xử lý thế nào?",
+ o:[["Trao đổi thường xuyên, thống nhất quy tắc, bật công cụ kiểm soát phù hợp độ tuổi",3],["Cho dùng thoải mái, có chuyện hãy tính",0],["Cấm hoàn toàn mọi thứ",1],["Mượn máy kiểm tra lén hằng ngày mà không nói",1]],
+ e:"Cấm tuyệt đối hay theo dõi lén thường phản tác dụng. Trò chuyện cởi mở và quy tắc rõ ràng giúp trẻ dám nói khi gặp chuyện.",
+ t:"Đồng hành, đặt quy tắc rõ ràng và trò chuyện cởi mở với trẻ về an toàn mạng."},
+{q:"Pin sắp hết, bạn thấy trạm sạc USB công cộng ở sân bay. Bạn…",
+ o:[["Dùng sạc và cáp của mình cắm vào ổ điện, hoặc dùng pin dự phòng",3],["Dùng cáp chỉ sạc, không truyền dữ liệu",2],["Cắm cáp thường vào, chọn “Tin cậy thiết bị này”",0],["Cắm vào bất kỳ cổng nào có sẵn",0]],
+ e:"Cổng USB công cộng có thể bị can thiệp để đánh cắp dữ liệu hoặc cài mã độc. Ổ điện hoặc pin dự phòng của bạn an toàn hơn.",
+ t:"Tránh sạc điện thoại ở cổng USB công cộng."},
+{q:"Một ứng dụng lạ cho phép “Đăng nhập bằng Facebook/Google” và xin nhiều quyền như danh bạ, bạn bè. Bạn…",
+ o:[["Đọc kỹ quyền xin cấp, chỉ cho phép phần cần thiết hoặc đăng ký riêng",3],["Cho phép vì tiện",1],["Bấm “Đồng ý tất cả” mà không đọc",0],["Cho phép rồi để đó, không bao giờ rà lại",0]],
+ e:"Đăng nhập liên kết tiện nhưng có thể chia sẻ dữ liệu của bạn. Hãy cấp quyền vừa đủ và thu hồi quyền ứng dụng không còn dùng.",
+ t:"Đọc kỹ quyền khi đăng nhập bên thứ ba và thu hồi những quyền không cần."},
+{q:"Bạn định bán hoặc cho đi chiếc điện thoại cũ. Bạn làm gì trước?",
+ o:[["Sao lưu, đăng xuất mọi tài khoản, mã hóa rồi khôi phục cài đặt gốc",3],["Khôi phục cài đặt gốc là xong",2],["Xóa vài ứng dụng và ảnh quan trọng",1],["Đưa luôn vì còn dùng tốt",0]],
+ e:"Dữ liệu chưa xóa sạch có thể bị khôi phục. Đăng xuất tài khoản và đặt lại máy giúp tránh lộ thông tin.",
+ t:"Đăng xuất tài khoản và khôi phục cài đặt gốc trước khi bán, tặng thiết bị."},
+{q:"Bạn nhận lời mời làm việc online: “chỉ thả tim, chốt đơn, lương vài trăm nghìn mỗi ngày”, nhưng phải nạp tiền để làm nhiệm vụ. Bạn…",
+ o:[["Từ chối vì công việc thật không thu tiền người lao động",3],["Thử nạp ít tiền để xem có thật không",0],["Rủ thêm bạn bè cùng làm",0],["Nạp thêm để mở khóa nhiệm vụ lương cao",0]],
+ e:"Các nhiệm vụ này thường trả vài lần đầu để tạo niềm tin, sau đó đòi nạp số tiền lớn hơn rồi chiếm đoạt.",
+ t:"Công việc thật không bắt bạn nạp tiền để nhận nhiệm vụ."},
+{q:"Bạn cần vay tiền gấp, thấy app cho vay nhanh “không cần thế chấp, giải ngân 5 phút” nhưng xin quyền truy cập toàn bộ danh bạ. Bạn…",
+ o:[["Chỉ vay ở tổ chức tín dụng được cấp phép, hỏi rõ lãi suất và phí",3],["Đọc điều khoản rồi vay nếu thấy ổn",1],["Cấp quyền danh bạ để vay cho nhanh",0],["Vay nhiều app cùng lúc để chắc có tiền",0]],
+ e:"Nhiều app vay nóng lấy danh bạ để quấy rối bạn bè khi nợ và tính lãi cắt cổ. Hãy chọn đơn vị được cấp phép.",
+ t:"Chỉ vay ở đơn vị được cấp phép và không cấp quyền danh bạ cho app lạ."},
+{q:"Bạn chụp ảnh nhóm bạn trong buổi tiệc, trong đó có người trông khá mất hình ảnh. Bạn…",
+ o:[["Xin phép trước khi đăng, hoặc chọn ảnh mọi người đều ổn",3],["Đăng nhưng không gắn thẻ",1],["Đăng luôn, bạn bè không để ý đâu",0],["Đăng kèm lời trêu chọc cho vui",0]],
+ e:"Hình ảnh của người khác cũng là dữ liệu cá nhân của họ. Xin phép là sự tôn trọng và tránh rắc rối về sau.",
+ t:"Xin phép trước khi đăng ảnh hoặc thông tin của người khác."},
+{q:"Bạn nhận được thông báo “có người vừa đăng nhập tài khoản của bạn từ thiết bị lạ” nhưng đó không phải bạn. Bạn làm gì?",
+ o:[["Đổi mật khẩu ngay, đăng xuất mọi thiết bị, bật 2FA và kiểm tra hoạt động bất thường",3],["Đổi mật khẩu rồi thôi",2],["Bỏ qua vì chắc nhầm",0],["Bấm vào link trong thông báo để “xác nhận là bạn”",0]],
+ e:"Hành động nhanh giúp chặn kẻ xấu chiếm quyền tài khoản. Hãy tự vào ứng dụng chính thức để xử lý, không bấm link trong thông báo lạ.",
+ t:"Khi thấy đăng nhập lạ, đổi mật khẩu, đăng xuất mọi thiết bị và bật 2FA ngay."}
+];
+const X=[
+["Đúng. Link lạ có thể dẫn tới trang giả mạo hoặc mã độc, nên không bấm, chặn và báo cáo là an toàn nhất.","Hỏi người khác là tốt, nhưng bạn bè cũng có thể không biết. Nhớ là không bấm link khi chưa chắc chắn.","Chỉ bấm cũng đủ rủi ro: trang có thể tự tải mã độc hoặc ghi nhận bạn là số điện thoại đang hoạt động.","Nguy hiểm nhất: bạn tự đưa thông tin cá nhân cho kẻ lừa đảo, có thể bị chiếm tài khoản hoặc mất tiền."],
+["Đúng. Một mật khẩu cho mỗi nơi nên một chỗ bị lộ cũng không kéo theo các tài khoản khác.","Dài và khó đoán là tốt, nhưng dùng chung thì lộ một nơi là mất hết các nơi.","Tên và ngày sinh rất dễ đoán, kẻ xấu thử ngay đầu tiên khi muốn đột nhập.","Ghi chú không khóa ai cầm máy cũng đọc được, mất máy là mất luôn mật khẩu."],
+["Đúng. Tin giả hay đánh vào cảm xúc, nên kiểm tra nguồn và ngày đăng trước khi lan truyền là cách chặn tốt nhất.","Ghi “chưa kiểm chứng” vẫn khiến tin lan rộng, nhiều người chỉ đọc tiêu đề mà bỏ qua ghi chú.","Chỉ đọc tiêu đề rồi chia sẻ là cách tin giả lan nhanh nhất.","Tin nhầm rồi cảnh báo sai sẽ gây hoang mang, đây là cách nghĩ rất dễ bị lợi dụng."],
+["Đúng. Dữ liệu di động của bạn không đi qua mạng của người lạ nên an toàn nhất cho giao dịch tài chính.","VPN uy tín giảm rủi ro nghe lén, nhưng vẫn kém an toàn hơn dùng thẳng dữ liệu di động.","Ổ khóa https chỉ bảo vệ đường truyền, không chống được Wi-Fi giả hay trang giả mạo.","Wi-Fi công cộng có thể bị giả mạo hoặc nghe lén, giao dịch ngân hàng ở đó rất rủi ro."],
+["Đúng. App xác thực khó bị chiếm số hay chặn tin nhắn, và bật cho cả email, ngân hàng, mạng xã hội là bảo vệ rộng nhất.","SMS vẫn tốt hơn không có, nhưng có thể bị chiếm SIM hoặc bị lừa đọc mã.","Tài khoản không được bật vẫn là cửa ngõ, nhất là email vì dùng để khôi phục mọi thứ khác.","Không bật 2FA thì mật khẩu bị lộ là mất tài khoản ngay."],
+["Đúng. Cơ quan chức năng không đòi chuyển tiền qua điện thoại. Tự gọi hotline chính thức mới đáng tin.","Họ tên, số hiệu có thể bịa dễ dàng. Tiếp tục nghe và làm theo vẫn rất nguy hiểm.","Sợ hãi là thứ kẻ lừa đảo muốn. Làm theo là chuyển tiền thẳng cho họ.","OTP là chìa khóa giao dịch, đọc cho người lạ là mất tiền ngay."],
+["Đúng. Giới hạn người xem, tắt định vị và giấu thông tin giúp bảo vệ con cái và gia đình.","Không gắn tên vẫn lộ khuôn mặt và bối cảnh, người lạ vẫn nhìn thấy được.","Công khai nhà bạn kèm check-in khiến kẻ xấu biết bạn ở đâu, khi nào vắng nhà.","Giấy tờ, vé máy bay chứa mã vạch và thông tin dễ bị lợi dụng để mạo danh."],
+["Đúng. Kho chính thức có kiểm duyệt, và kiểm tra quyền giúp tránh app đòi quá mức.","Đánh giá 5 sao có thể mua hoặc làm giả, không đủ để chứng minh app an toàn.","File APK trong nhóm chat thường chứa mã độc để đánh cắp dữ liệu hoặc tiền.","Cấp mọi quyền khiến app đọc được danh bạ, tin nhắn, ảnh mà nó không cần."],
+["Đúng. Không đáp trả giúp xung đột không leo thang, còn chặn và báo cáo là công cụ có sẵn để bảo vệ bạn.","Tắt thông báo giúp bạn đỡ phiền, nhưng người kia vẫn tiếp tục và có thể làm hại người khác.","Đáp trả khiến cuộc cãi vã lớn hơn và có thể bị lưu lại làm bằng chứng chống lại bạn.","Công khai thông tin cá nhân của người khác có thể khiến bạn vi phạm pháp luật."],
+["Đúng. AI có thể sai rất tự tin, nên kiểm chứng và không đưa dữ liệu nhạy cảm là cách dùng an toàn.","Thỉnh thoảng kiểm tra là ổn, nhưng thông tin quan trọng cần được kiểm chứng mọi lúc.","AI sai một cách rất thuyết phục, tin hoàn toàn dễ dẫn tới quyết định sai.","Giấy tờ và hợp đồng là dữ liệu nhạy cảm, không nên đưa cho dịch vụ bên thứ ba."],
+["Đúng. Tự mở app hoặc web chính thức, thay vì bấm link trong thư, là cách tránh lừa đảo email hiệu quả nhất.","Địa chỉ người gửi có thể giả rất giống thật, nên nhìn kỹ vẫn chưa đủ an toàn.","Đăng nhập qua trang giả là đưa luôn tài khoản cho kẻ lừa đảo.","Trả lời email là xác nhận email của bạn còn dùng và có thể bị lừa thêm."],
+["Đúng. Bản cập nhật thường vá lỗ hổng đang bị khai thác, cập nhật sớm hoặc tự động là an toàn nhất.","Chậm vài tuần là để lỗ hổng mở lâu hơn cần thiết.","Nhắc sau mãi nghĩa là máy luôn thiếu bản vá mới nhất.","Tắt hẳn cập nhật là để máy dễ bị tấn công bằng lỗ hổng đã biết."],
+["Đúng. Sao lưu định kỳ ở nhiều nơi giúp bạn còn dữ liệu dù mất máy hay bị mã độc tống tiền.","Đám mây giúp nhiều, nhưng nếu chỉ có một nơi thì vẫn có rủi ro, hãy thêm một bản nữa.","Quên sao lưu nghĩa là phần mất đi sẽ không lấy lại được.","Không sao lưu là đặt cược toàn bộ dữ liệu vào một thiết bị."],
+["Đúng. Mã QR có thể bị dán đè, nên kiểm tra mã và đường dẫn trước khi làm tiếp là cẩn thận nhất.","Nhân viên xác nhận là tốt, nhưng bạn vẫn nên tự xem đường dẫn hiện ra.","Quét rồi mở bất cứ thứ gì có thể dẫn tới trang giả hoặc mã độc.","Nhập thẻ vào trang lạ là đưa thông tin tài chính cho kẻ lừa đảo."],
+["Đúng. Rà soát định kỳ giúp bạn biết rõ ai nhìn thấy gì về mình.","Chỉnh một chút là có tiến bộ, nhưng cần xem lại toàn bộ các mục.","Mặc định thường ưu tiên chia sẻ rộng hơn là bảo vệ bạn.","Công khai tất cả khiến người lạ biết cả đời sống riêng tư của bạn."],
+["Đúng. Deepfake làm giả được cả mặt lẫn giọng nên cần xác minh qua kênh khác như gọi số cũ.","Câu hỏi riêng tư giúp ích, nhưng kẻ lừa đảo có thể đã biết trước thông tin cá nhân.","Chuyển một ít vẫn là mất tiền, và kẻ xấu sẽ đòi tiếp.","Thấy mặt, nghe giọng chưa đủ để tin vì chúng có thể bị giả mạo."],
+["Đúng. Giá rẻ bất thường cộng chuyển khoản trước là dấu hiệu quen thuộc của shop ảo, nên tra kỹ trước khi mua.","Hỏi bạn bè là hay, nhưng cũng cần tự tra thông tin shop và chọn nơi bảo vệ người mua.","Cọc trước cho shop lạ vẫn là mất tiền nếu họ lừa đảo.","Chuyển khoản liền vì sợ hết hàng là đúng điều kẻ lừa đảo muốn."],
+["Đúng. Khóa màn hình và tự thao tác giúp bạn giữ quyền kiểm soát tài khoản ngân hàng và OTP.","Nhắc thì tốt nhưng không đảm bảo. Máy vẫn trong tay người khác với đầy đủ quyền truy cập.","Đưa máy mở sẵn là giao toàn bộ thông tin cá nhân cho người khác.","Đưa cả mật khẩu thì họ có thể làm bất cứ điều gì trên máy bạn."],
+["Đúng. Có nhiều lựa chọn hợp pháp, an toàn và đúng luật bản quyền.","Bạn bè có thể không biết bản crack đó có mã độc hay không.","Phần mềm diệt virus báo lỗi chính là cảnh báo, không nên tắt đi.","Nguồn nhiều lượt tải vẫn có thể chứa mã độc."],
+["Đúng. Kiểu lừa này nhắm vào tình cảm và lòng tin, dừng liên lạc và báo cáo là cách tốt nhất.","Nạp ít cũng là tiền mất, và họ dùng chút lãi đầu để bạn tin hơn.","Bằng chứng gửi đến rất dễ làm giả nên không thể dùng để tin tưởng.","Vay thêm để đầu tư sẽ biến một vụ lừa nhỏ thành món nợ lớn."],
+["Đúng. Chỉ gửi khi cần và ghi mục đích lên ảnh giúp hạn chế việc bị lợi dụng giấy tờ.","Gửi ngay cho bất kỳ ai đòi hỏi là rủi ro, có thể bị dùng để mở tài khoản, vay tiền.","Ảnh giấy tờ lưu trong thư viện dễ bị lộ khi mất máy hoặc bị mã độc.","Người tự xưng nhân viên hỗ trợ có thể là kẻ lừa đảo muốn lấy thông tin."],
+["Đúng. Hỗ trợ nạn nhân và báo cáo giúp chấm dứt bắt nạt thay vì tiếp tay cho nó.","Không làm gì thì không gây hại, nhưng nạn nhân vẫn đơn độc.","Thả cười cũng là tiếp tay cho người bắt nạt.","Chia sẻ khiến hành vi bắt nạt lan rộng, làm nạn nhân bị tổn thương nhiều hơn."],
+["Đúng. Trò chuyện cởi mở và quy tắc rõ ràng giúp trẻ dám nói khi gặp chuyện.","Cho dùng thoải mái mà không hướng dẫn khiến trẻ dễ gặp nội dung hay người xấu.","Cấm hoàn toàn thường khiến trẻ lén dùng và không dám kể khi gặp rủi ro.","Kiểm tra lén có thể làm mất lòng tin, trẻ sẽ giấu bạn nhiều hơn."],
+["Đúng. Sạc riêng bằng ổ điện hoặc pin dự phòng tránh hoàn toàn rủi ro từ cổng USB công cộng.","Cáp chỉ sạc giảm nguy cơ truyền dữ liệu, nhưng vẫn kém an toàn hơn tự sạc.","Bấm “Tin cậy” sẽ cho thiết bị lạ truy cập dữ liệu trên điện thoại.","Cổng bị can thiệp có thể đánh cắp dữ liệu hoặc cài mã độc."],
+["Đúng. Đọc kỹ quyền và chỉ cấp phần cần thiết giúp hạn chế dữ liệu bị chia sẻ.","Tiện thì tiện, nhưng bạn có thể vô tình chia sẻ danh bạ và bạn bè.","Đồng ý không đọc nghĩa là cho phép app lấy những gì nó muốn.","Quyền để đó mà không rà lại sẽ kéo dài rủi ro lâu dài."],
+["Đúng. Sao lưu, đăng xuất, mã hóa rồi khôi phục cài đặt gốc giúp dữ liệu không bị khôi phục lại.","Khôi phục cài đặt gốc tốt, nhưng thiếu đăng xuất tài khoản có thể gây vướng khóa kích hoạt.","Xóa vài ứng dụng không xóa hết dữ liệu, ai biết cách vẫn khôi phục được.","Đưa nguyên máy là giao toàn bộ thông tin cho người nhận."],
+["Đúng. Việc làm thật không thu tiền người lao động, yêu cầu nạp tiền là dấu hiệu lừa đảo.","Nạp ít để thử vẫn là mất tiền, và chúng sẽ đòi nạp nhiều hơn.","Rủ bạn bè là kéo người thân vào bẫy lừa đảo.","Nạp thêm để mở khóa là cái bẫy làm bạn mất nhiều hơn."],
+["Đúng. Đơn vị được cấp phép phải minh bạch lãi suất, phí và không lấy danh bạ để ép trả nợ.","Đọc điều khoản tốt, nhưng app vay không rõ nguồn gốc nên tránh ngay từ đầu.","Cấp danh bạ cho app vay nóng khiến bạn bè bị quấy rối khi chậm trả.","Vay nhiều nơi khiến nợ chồng chất và lãi suất tăng nhanh."],
+["Đúng. Xin phép thể hiện sự tôn trọng và tránh rắc rối về sau.","Không gắn thẻ vẫn khiến người khác nhìn thấy hình của họ khi chưa đồng ý.","Người trong ảnh có thể rất không thoải mái nếu bị đăng công khai.","Trêu chọc trên mạng có thể làm người khác tổn thương và bị chế giễu."],
+["Đúng. Đổi mật khẩu, đăng xuất mọi thiết bị, bật 2FA và kiểm tra hoạt động giúp chặn kẻ xấu hoàn toàn.","Đổi mật khẩu là cần, nhưng nên đăng xuất thiết bị lạ và bật 2FA để chắc chắn.","Bỏ qua cảnh báo có thể khiến tài khoản bị chiếm mà bạn không biết.","Link trong thông báo có thể là bẫy lừa đảo, hãy tự mở ứng dụng chính thức."]
+];
+const L=[
+{min:0,n:"Người mới lên mạng",d:"Bạn đang đứng trước nhiều rủi ro. Đừng lo, ai cũng bắt đầu từ đâu đó. Hãy xem các gợi ý bên dưới và áp dụng ngay hôm nay."},
+{min:30,n:"Công dân số tập sự",d:"Bạn đã có nền tảng nhưng vẫn còn vài lỗ hổng mà kẻ xấu có thể lợi dụng. Vá nốt những điểm yếu là bạn lên hạng ngay."},
+{min:54,n:"Công dân số vững vàng",d:"Bạn xử lý tốt phần lớn tình huống. Chỉ cần thêm một chút cảnh giác nữa là bạn đạt mức cao nhất."},
+{min:75,n:"Công dân số thông minh",d:"Xuất sắc! Bạn biết bảo vệ mình và những người xung quanh. Hãy chia sẻ kiến thức này cho người thân, đặc biệt là ông bà và cha mẹ."}
+];
+const $=id=>document.getElementById(id);
+let i=0,score=0,miss=[],order=[];
+function show(id){["intro","quiz","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function start(){i=0;score=0;miss=[];show("quiz");render()}
+function render(){
+ const q=Q[i];
+ $("count").textContent="Câu "+(i+1)+" / "+Q.length;
+ $("pts").textContent=score+" điểm";
+ $("prog").style.width=(i/Q.length*100)+"%";
+ $("qtext").textContent=q.q;
+ $("fb").hidden=true;$("next").hidden=true;
+ const box=$("opts");box.innerHTML="";
+ order=shuffle(q.o.map((o,n)=>[o[0],o[1],n]));
+ order.forEach(([t,s])=>{
+  const b=document.createElement("button");b.className="opt";b.textContent=t;
+  b.onclick=()=>pick(b,s);box.appendChild(b);
+ });
+}
+function pick(btn,s){
+ const q=Q[i];score+=s;if(s<3)miss.push(q.t);
+ const bs=[...$("opts").children];
+ const best=order.findIndex(x=>x[1]===3);
+ bs.forEach((b,k)=>{const sc=order[k][1];b.disabled=true;b.classList.add("s"+sc);if(b===btn)b.classList.add("picked");
+  b.innerHTML="";
+  const pt=document.createElement("span");pt.className="pt";pt.textContent="+"+sc+" điểm";
+  const tx=document.createElement("span");tx.textContent=order[k][0];
+  b.append(pt,tx);
+  if(b===btn){const m=document.createElement("span");m.className="me";m.textContent="Bạn đã chọn";b.append(m)}
+  {const x=document.createElement("span");x.className="ex";x.textContent=X[i][order[k][2]];b.append(x)}
+ });
+ const fb=$("fb");fb.className="fb s"+s;
+ const head=s===3?"Chuẩn! +3 điểm":s>0?"Tạm được, +"+s+" điểm. Đáp án tốt nhất có viền nét đứt.":"Rủi ro, +0 điểm. Đáp án tốt nhất có viền nét đứt.";
+ fb.innerHTML="<b></b><span></span>";fb.firstChild.textContent=head;fb.lastChild.textContent=q.e;fb.hidden=true;
+ $("pts").textContent=score+" điểm";
+ $("prog").style.width=((i+1)/Q.length*100)+"%";
+ $("next").textContent=i===Q.length-1?"Xem kết quả":"Câu tiếp theo";$("next").hidden=false;$("next").focus();
+}
+function finish(){
+ let lv=0;L.forEach((l,k)=>{if(score>=l.min)lv=k});
+ $("rs").textContent=score;$("rl").textContent=L[lv].n;$("rd").textContent=L[lv].d;
+ $("meter").innerHTML=L.map((_,k)=>"<span class='"+(k<=lv?"on":"")+"'></span>").join("");
+ $("meterl").innerHTML=L.map((l,k)=>"<div class='"+(k===lv?"cur":"")+"'>"+l.min+"+ điểm</div>").join("");
+ const ul=$("tips");ul.innerHTML="";
+ miss.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+ $("tiph").hidden=ul.hidden=!miss.length;
+ $("copied").hidden=true;
+ show("result");
+}
+$("start").onclick=start;$("again").onclick=start;
+$("next").onclick=()=>{if(i===Q.length-1)finish();else{i++;render()}};
+$("share").onclick=()=>{
+ const txt="Mình đạt "+score+"/90 điểm: “"+$("rl").textContent+"”. Bạn có phải là công dân số thông minh không?";
+ const done=()=>{$("copied").hidden=false};
+ try{navigator.clipboard.writeText(txt).then(done,done)}catch(e){done()}
+};
+</script>
+</body>
+</html>
